@@ -171,8 +171,8 @@ def causal_lm_loss(logits, targets):
     # Inputs: scores, correct_tokens (already aligned).
     # Output: return the mean cross-entropy loss as a scalar tensor.
     # You may use F.cross_entropy.
-    
-    # END_YOUR_CODE: 2d
+    return F.cross_entropy(scores, correct_tokens)   
+ # END_YOUR_CODE: 2d
 
 
 def train_step(model, optimizer, x, y, grad_clip=1.0):
