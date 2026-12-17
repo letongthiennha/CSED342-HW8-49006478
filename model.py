@@ -150,7 +150,9 @@ class GPT(nn.Module):
         # Output: return logits (B, T, V); do not apply softmax here.
         x=position_embeddings+token_embeddings
         x=self.drop(x)
-        x=self.blocks(x)
+        for block in self.blocks:
+            x = block(x)
+
 
         logits = self.lm_head(x)
         return logits
@@ -218,8 +220,7 @@ def generate(model, idx, max_new_tokens, temperature=0.0, top_k=None, generator=
             logits = model(context)
             scores = logits[:, -1, :]
             next_token = select_next_token(scores, temperature, top_k, generator)
-            idx.append(next_token)
-            # END_YOUR_CODE: 2e
+        idx = torch.cat((idx, next_token), dim=1)            # END_YOUR_CODE: 2e
         return idx
     finally:
         model.train(was_training)
