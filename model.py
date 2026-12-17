@@ -220,7 +220,7 @@ def generate(model, idx, max_new_tokens, temperature=0.0, top_k=None, generator=
             logits = model(context)
             scores = logits[:, -1, :]
             next_token = select_next_token(scores, temperature, top_k, generator)
-        idx = torch.cat((idx, next_token), dim=1)            # END_YOUR_CODE: 2e
+            idx = torch.cat((idx, next_token), dim=1)            # END_YOUR_CODE: 2e
         return idx
     finally:
         model.train(was_training)
